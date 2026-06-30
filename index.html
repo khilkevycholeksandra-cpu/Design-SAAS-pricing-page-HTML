@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plans and Pricing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0f;
+    --card:#111115;
+    --card-hover:#141419;
+    --border:#26262e;
+    --text:#f4f4f6;
+    --text-muted:#9a9aa6;
+    --text-dim:#6b6b76;
+
+    --blue:#3b82f6;        /* Free */
+    --green:#22c55e;       /* Pro */
+    --emerald:#0f9b6c;     /* Advance */
+
+    --radius:16px;
+    --maxw:1180px;
+    --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    font-family:var(--font);
+    background:var(--bg);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    line-height:1.5;
+    /* faint ambient glow behind the hero */
+    background-image:radial-gradient(900px 480px at 50% -8%, rgba(59,130,246,.10), transparent 70%);
+    background-repeat:no-repeat;
+  }
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:96px 24px 80px;}
+
+  /* ============ Header ============ */
+  .header{text-align:center;max-width:680px;margin:0 auto 56px;}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;font-weight:600;letter-spacing:.18em;
+    color:var(--text-muted);
+    padding:7px 14px;border:1px solid var(--border);border-radius:999px;
+    background:rgba(255,255,255,.02);
+    text-transform:uppercase;
+  }
+  .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px 1px var(--blue);}
+  h1{
+    font-size:clamp(36px,5.2vw,56px);
+    line-height:1.05;
+    font-weight:800;
+    letter-spacing:-.03em;
+    margin:24px 0 16px;
+    background:linear-gradient(180deg,#ffffff 0%,#b9b9c6 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .subtitle{font-size:17px;color:var(--text-muted);margin:0 auto;max-width:520px;}
+
+  /* ============ Toggle ============ */
+  .toggle{
+    display:inline-flex;align-items:center;gap:4px;
+    margin-top:32px;padding:5px;
+    background:#0e0e13;border:1px solid var(--border);border-radius:999px;
+  }
+  .toggle button{
+    appearance:none;border:none;cursor:pointer;
+    font-family:inherit;font-size:14px;font-weight:600;
+    color:var(--text-muted);
+    padding:10px 20px;border-radius:999px;
+    background:transparent;transition:color .2s ease,background .2s ease;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .toggle button.active{
+    color:#0a0a0f;background:#f4f4f6;
+  }
+  .toggle .save{
+    font-size:11px;font-weight:700;letter-spacing:.02em;
+    padding:2px 7px;border-radius:999px;
+    background:rgba(34,197,94,.18);color:#5fe39a;
+  }
+  .toggle button.active .save{background:rgba(10,10,15,.12);color:#0a7a3f;}
+
+  /* ============ Grid ============ */
+  .grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+    align-items:start;margin-top:8px;
+  }
+
+  /* ============ Card ============ */
+  .card{
+    position:relative;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:32px 28px;
+    overflow:hidden;
+    transition:transform .28s cubic-bezier(.2,.7,.3,1),border-color .28s ease,box-shadow .28s ease,background .28s ease;
+  }
+  /* top accent line + glow */
+  .card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:2px;
+    background:var(--accent);
+    opacity:.9;
+  }
+  .card::after{
+    content:"";position:absolute;top:-60px;left:50%;transform:translateX(-50%);
+    width:70%;height:120px;border-radius:50%;
+    background:var(--accent);
+    filter:blur(60px);opacity:.16;transition:opacity .28s ease;
+    pointer-events:none;
+  }
+  .card:hover{
+    transform:translateY(-8px);
+    background:var(--card-hover);
+    border-color:var(--accent-border);
+    box-shadow:0 24px 60px -24px rgba(0,0,0,.7), 0 0 0 1px var(--accent-border);
+  }
+  .card:hover::after{opacity:.34;}
+
+  .card--free{--accent:var(--blue);--accent-border:rgba(59,130,246,.45);}
+  .card--pro{--accent:var(--green);--accent-border:rgba(34,197,94,.5);}
+  .card--advance{--accent:var(--emerald);--accent-border:rgba(15,155,108,.45);}
+
+  /* Pro emphasis */
+  .card--pro{
+    background:#121317;
+    border-color:rgba(34,197,94,.32);
+    box-shadow:0 0 0 1px rgba(34,197,94,.12), 0 30px 70px -34px rgba(34,197,94,.28);
+  }
+  .card--pro::after{opacity:.26;}
+
+  .card__top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;}
+  .ico{
+    width:44px;height:44px;border-radius:12px;
+    display:grid;place-items:center;
+    color:#fff;
+  }
+  .ico svg{width:22px;height:22px;display:block;}
+  .ico--blue{background:linear-gradient(160deg,#60a5fa,#2563eb);box-shadow:0 8px 20px -8px rgba(59,130,246,.7);}
+  .ico--green{background:linear-gradient(160deg,#4ade80,#16a34a);box-shadow:0 8px 20px -8px rgba(34,197,94,.7);}
+  .ico--emerald{background:linear-gradient(160deg,#34d399,#0f9b6c);box-shadow:0 8px 20px -8px rgba(15,155,108,.7);}
+
+  .pop{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    color:#0a0a0f;background:var(--green);
+    padding:6px 12px;border-radius:999px;
+    box-shadow:0 6px 18px -6px rgba(34,197,94,.8);
+  }
+
+  .plan-name{font-size:15px;font-weight:600;color:var(--text-muted);letter-spacing:.01em;margin:0;}
+  .price{display:flex;align-items:baseline;gap:8px;margin:10px 0 0;}
+  .price .amount{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1;}
+  .price .period{font-size:15px;color:var(--text-dim);font-weight:500;}
+  .price .custom{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1.1;}
+
+  .desc{color:var(--text-muted);font-size:14.5px;margin:16px 0 26px;min-height:42px;}
+
+  /* CTA */
+  .cta{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;
+    padding:14px 18px;border-radius:12px;
+    border:1px solid var(--border);
+    background:#17171d;color:var(--text);
+    text-decoration:none;
+    transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease;
+  }
+  .cta:hover{background:#1e1e26;border-color:#3a3a45;transform:translateY(-1px);}
+  .cta--primary{
+    background:#f4f4f6;color:#0a0a0f;border-color:#f4f4f6;
+    box-shadow:0 10px 30px -10px rgba(255,255,255,.25);
+  }
+  .cta--primary:hover{background:#ffffff;border-color:#ffffff;box-shadow:0 14px 36px -10px rgba(255,255,255,.4);}
+
+  /* Divider with label */
+  .divider{
+    display:flex;align-items:center;gap:14px;
+    margin:28px 0 22px;
+    font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--text-dim);
+  }
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--border);}
+
+  /* Features */
+  .features{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;}
+  .features li{display:flex;align-items:flex-start;gap:12px;font-size:14.5px;color:#d3d3da;}
+  .feat-ico{
+    flex:0 0 20px;width:20px;height:20px;border-radius:6px;margin-top:1px;
+    display:grid;place-items:center;
+    background:var(--accent-soft);color:var(--accent);
+  }
+  .feat-ico svg{width:12px;height:12px;}
+  .card--free{--accent-soft:rgba(59,130,246,.14);}
+  .card--pro{--accent-soft:rgba(34,197,94,.16);}
+  .card--advance{--accent-soft:rgba(15,155,108,.16);}
+
+  /* Footer note */
+  .footnote{
+    text-align:center;margin-top:48px;
+    color:var(--text-dim);font-size:14px;
+    display:flex;align-items:center;justify-content:center;gap:9px;
+  }
+  .footnote svg{width:16px;height:16px;color:var(--green);}
+
+  /* ============ Responsive ============ */
+  @media (max-width:920px){
+    .grid{grid-template-columns:1fr;max-width:440px;margin-left:auto;margin-right:auto;}
+    .wrap{padding:72px 20px 64px;}
+    .desc{min-height:0;}
+  }
+  @media (max-width:480px){
+    .wrap{padding:56px 16px 56px;}
+    .card{padding:28px 22px;}
+    .toggle{flex-wrap:wrap;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <!-- ============ Header ============ -->
+    <header class="header">
+      <span class="badge">Pricing</span>
+      <h1>Plans and Pricing</h1>
+      <p class="subtitle">Choose a plan that scales with you. Simple, transparent pricing with no hidden fees — switch or cancel anytime.</p>
+
+      <div class="toggle" role="tablist" aria-label="Billing period">
+        <button id="billMonthly" class="active" role="tab" aria-selected="true" onclick="setBilling('monthly')">Bill Monthly</button>
+        <button id="billAnnually" role="tab" aria-selected="false" onclick="setBilling('annually')">
+          Bill Annually <span class="save">Save 20%</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ============ Cards ============ -->
+    <section class="grid">
+
+      <!-- Free -->
+      <article class="card card--free">
+        <div class="card__top">
+          <span class="ico ico--blue" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.5 5.2 5.5.8-4 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4-3.9 5.5-.8L12 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <p class="plan-name">Free Plan</p>
+        <div class="price">
+          <span class="amount" data-monthly="$0" data-annually="$0">$0</span>
+          <span class="period">/month</span>
+        </div>
+        <p class="desc">Everything you need to start exploring and ship your first project.</p>
+        <a href="#" class="cta">Start for Free</a>
+
+        <div class="divider">Stand out features</div>
+        <ul class="features">
+          <li><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Up to 3 active projects</li>
+          <li><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Basic analytics dashboard</li>
+          <li><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>1 GB cloud storage</li>
+          <li><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Community support</li>
+          <li><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Up to 2 team members</li>
+        </ul>
+      </article>
+
+      <!-- Pro (Popular) -->
+      <article class="card card--pro">
+        <div class="card__top">
+          <span class="ico ico--green" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M13 3L5 13h5l-1 8 8-10h-5l1-8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="pop">★ Popular</span>
+        </div>
+        <p class="plan-name">Pro Plan</p>
+        <div class="price">
+          <span class="amount" data-monthly="$80" data-annually="$64">$80</span>
+          <span class="period">/month</span>
+        </div>
+        <p class="desc">For growing teams that need power, speed and unlimited room to scale.</p>
+        <a href="#" class="cta cta--primary">Start Free 7 Days Trial</a>
+
+        <div class="divider">Stand out features</div>
+        <ul class="features">
+          <li><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Unlimited projects</li>
+          <li><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Advanced analytics &amp; reports</li>
+          <li><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>50 GB cloud storage</li>
+          <li><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Priority email &amp; chat support</li>
+          <li><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>All third-party integrations</li>
+          <li><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Custom branding</li>
+        </ul>
+      </article>
+
+      <!-- Advance -->
+      <article class="card card--advance">
+        <div class="card__top">
+          <span class="ico ico--emerald" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 18V9m5 9V5m5 13v-7m5 7V8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+        </div>
+        <p class="plan-name">Advance Plan</p>
+        <div class="price">
+          <span class="custom">Custom</span>
+        </div>
+        <p class="desc">Enterprise-grade controls, security and support tailored to your org.</p>
+        <a href="#" class="cta">Contact Us</a>
+
+        <div class="divider">Stand out features</div>
+        <ul class="features">
+          <li><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Everything in Pro, plus:</li>
+          <li><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Dedicated account manager</li>
+          <li><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Unlimited storage</li>
+          <li><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>SSO, SAML &amp; audit logs</li>
+          <li><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Custom SLA &amp; onboarding</li>
+          <li><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4 10-10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>24/7 phone support</li>
+        </ul>
+      </article>
+
+    </section>
+
+    <p class="footnote">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 8-7 10-4-2-7-5.6-7-10V6l7-3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Start your journey risk free — No credit card needed
+    </p>
+  </main>
+
+  <script>
+    function setBilling(period){
+      var monthly = document.getElementById('billMonthly');
+      var annually = document.getElementById('billAnnually');
+      var isMonthly = period === 'monthly';
+
+      monthly.classList.toggle('active', isMonthly);
+      annually.classList.toggle('active', !isMonthly);
+      monthly.setAttribute('aria-selected', isMonthly);
+      annually.setAttribute('aria-selected', !isMonthly);
+
+      document.querySelectorAll('.amount').forEach(function(el){
+        el.textContent = isMonthly ? el.dataset.monthly : el.dataset.annually;
+      });
+      document.querySelectorAll('.period').forEach(function(el){
+        el.textContent = isMonthly ? '/month' : '/month, billed yearly';
+      });
+    }
+  </script>
+</body>
+</html>
